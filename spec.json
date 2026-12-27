@@ -1,26 +1,11 @@
 {
   "id": "harmod.user-input",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
-  "description": "Domain-neutral user data intake",
-  "required": [
+  "provides": [
     {
-      "contract": "harmod.user-input.data",
-      "version": "0.1.0"
-    }
-  ],
-  "optional": [
-    {
-      "contract": "harmod.user-input.bytes",
-      "version": "0.1.0"
-    },
-    {
-      "contract": "harmod.user-input.reference",
-      "version": "0.1.0"
-    },
-    {
-      "contract": "harmod.user-input.stream",
-      "version": "0.1.0"
+      "contract": "harmod.user-input.receive",
+      "version": "0.2.0"
     }
   ],
   "requires": []

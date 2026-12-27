@@ -1,0 +1,13 @@
+{
+  "id": "harmod.user-input.receive",
+  "version": "0.2.0",
+  "publisher": "harmod.user-input",
+  "description": "Abstract acceptance of an opaque value from a user-facing boundary.",
+  "operations": {
+    "receive": {
+      "input": true,
+      "output": true,
+      "description": "Accept and return the value unchanged, without interpreting its representation or routing it."
+    }
+  }
+}

@@ -1,12 +1,9 @@
 # User Input Specification
 
-Purpose: receive data from a user into a system, independently of the user interface, destination, application domain or implementation language.
+An abstract boundary for accepting data from a user into a system. This specification defines no particular data type, user interface, destination or application.
 
-This repository contains a draft specification and contracts only. It does not implement a user interface, storage, an agent, a model or a workflow.
-
-- [Normative specification](SPECIFICATION.md)
-- [Contracts](contracts/)
-- [Capability declaration](spec.json)
+- [Specification](SPECIFICATION.md)
+- [Base contract](contracts/receive.json)
 - [Conformance cases](conformance/cases.json)
 
-The baseline capability accepts a JSON value without imposing domain fields. Byte, reference and framed-stream interfaces are independently optional; clients explicitly opt into the contracts they need. Any additional representation requires its own published contract, not a change forced on existing clients.
+Specific representations and stream behavior are independent published capabilities, not part of this module. The composition decides what to install and connect. This repository contains no executable implementation.
