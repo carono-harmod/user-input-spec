@@ -1,0 +1,169 @@
+{
+  "specification": "harmod.user-input@0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "id": "IN-001",
+      "requirements": [
+        "USER-IN-003"
+      ],
+      "contract": "harmod.user-input.data",
+      "operation": "receive",
+      "input": "hello",
+      "expected": "hello"
+    },
+    {
+      "id": "IN-002",
+      "requirements": [
+        "USER-IN-003"
+      ],
+      "contract": "harmod.user-input.data",
+      "operation": "receive",
+      "input": {
+        "unknown": {
+          "values": [
+            0,
+            false,
+            null,
+            "x"
+          ]
+        }
+      },
+      "expected": {
+        "unknown": {
+          "values": [
+            0,
+            false,
+            null,
+            "x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "IN-003",
+      "requirements": [
+        "USER-IN-003"
+      ],
+      "contract": "harmod.user-input.data",
+      "operation": "receive",
+      "input": null,
+      "expected": null
+    },
+    {
+      "id": "IN-004",
+      "requirements": [
+        "USER-IN-004"
+      ],
+      "capability": "optional",
+      "contract": "harmod.user-input.bytes",
+      "operation": "receive",
+      "input": {
+        "encoding": "base64",
+        "data": "AP8A",
+        "metadata": {
+          "name": "example.bin",
+          "custom": true
+        }
+      },
+      "expected": {
+        "encoding": "base64",
+        "data": "AP8A",
+        "metadata": {
+          "name": "example.bin",
+          "custom": true
+        }
+      }
+    },
+    {
+      "id": "IN-005",
+      "requirements": [
+        "USER-IN-004",
+        "USER-IN-008"
+      ],
+      "capability": "optional",
+      "contract": "harmod.user-input.bytes",
+      "operation": "receive",
+      "input": {
+        "encoding": "base64",
+        "data": "!"
+      },
+      "expectedError": [
+        "INVALID_ENCODING",
+        "INVALID_INPUT"
+      ]
+    },
+    {
+      "id": "IN-006",
+      "requirements": [
+        "USER-IN-005"
+      ],
+      "capability": "optional",
+      "contract": "harmod.user-input.reference",
+      "operation": "receive",
+      "input": {
+        "reference": "opaque:item-123"
+      },
+      "expected": {
+        "reference": "opaque:item-123"
+      },
+      "expectedExternalAccess": 0
+    },
+    {
+      "id": "IN-007",
+      "requirements": [
+        "USER-IN-006"
+      ],
+      "capability": "optional",
+      "scenario": "open streams A and B; append sequence zero to A; append zero to B; append one to A; close A; check counts A=2 and B remains open",
+      "expected": {
+        "acceptedA": 2,
+        "acceptedB": 1,
+        "isolated": true
+      }
+    },
+    {
+      "id": "IN-008",
+      "requirements": [
+        "USER-IN-006",
+        "USER-IN-008"
+      ],
+      "capability": "optional",
+      "scenario": "open; append sequence one before zero; append zero then duplicate zero; close",
+      "expected": {
+        "errors": [
+          "INVALID_SEQUENCE",
+          "INVALID_SEQUENCE"
+        ],
+        "accepted": 1
+      }
+    },
+    {
+      "id": "IN-009",
+      "requirements": [
+        "USER-IN-006"
+      ],
+      "capability": "optional",
+      "scenario": "open; append zero; cancel; append one",
+      "expected": {
+        "status": "cancelled",
+        "accepted": 1,
+        "error": "STREAM_CLOSED"
+      }
+    },
+    {
+      "id": "IN-010",
+      "requirements": [
+        "USER-IN-001",
+        "USER-IN-002",
+        "USER-IN-007"
+      ],
+      "scenario": "install only baseline capability; submit a JSON value with arbitrary keys; no model/downstream dependency or optional contract activation",
+      "expected": {
+        "acceptedUnchanged": true,
+        "downstreamCalls": 0,
+        "optionalActivation": false
+      }
+    }
+  ]
+}

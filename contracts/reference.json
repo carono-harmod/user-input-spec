@@ -1,0 +1,43 @@
+{
+  "id": "harmod.user-input.reference",
+  "version": "0.1.0",
+  "publisher": "harmod.user-input",
+  "description": "Optional intake of an opaque external resource reference; never dereference automatically.",
+  "operations": {
+    "receive": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metadata": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metadata": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "reference"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Return the unmodified reference and metadata."
+    }
+  }
+}

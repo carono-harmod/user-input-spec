@@ -1,0 +1,13 @@
+{
+  "id": "harmod.user-input.data",
+  "version": "0.1.0",
+  "publisher": "harmod.user-input",
+  "description": "Receive a finite JSON value from a user-facing boundary without interpreting or routing it.",
+  "operations": {
+    "receive": {
+      "input": true,
+      "output": true,
+      "description": "Return the accepted JSON value unchanged."
+    }
+  }
+}

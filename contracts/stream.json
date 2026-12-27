@@ -1,0 +1,149 @@
+{
+  "id": "harmod.user-input.stream",
+  "version": "0.1.0",
+  "publisher": "harmod.user-input",
+  "description": "Optional finite-frame stream lifecycle, independent of content and transport.",
+  "operations": {
+    "open": {
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "streamId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "streamId"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Allocate an isolated stream with next sequence 0."
+    },
+    "append": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "streamId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "data": true
+        },
+        "required": [
+          "streamId",
+          "sequence",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "streamId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "data": true
+        },
+        "required": [
+          "streamId",
+          "sequence",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Accept and return exactly one frame if its sequence is next."
+    },
+    "close": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "streamId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "streamId"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "streamId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accepted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "const": "closed"
+          }
+        },
+        "required": [
+          "streamId",
+          "accepted",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Close without concatenating or interpreting frames."
+    },
+    "cancel": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "streamId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "streamId"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "streamId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accepted": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "const": "cancelled"
+          }
+        },
+        "required": [
+          "streamId",
+          "accepted",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Stop accepting frames without undoing past acceptance."
+    }
+  }
+}
